@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b101b">
+  <meta name="description" content="WoW profession cooldown tracker">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Azeroth Cooldowns</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand-mark">✦</div>
+      <div>
+        <div class="eyebrow">WORLD OF WARCRAFT · CLASSIC</div>
+        <h1>AZEROTH <span>COOLDOWNS</span></h1>
+        <p class="subtitle">PROFESSION TRACKER</p>
+      </div>
+      <button id="installBtn" class="install hidden" type="button">＋ Telepítés</button>
+    </header>
+
+    <section class="character-panel">
+      <div class="section-label">AKTÍV KARAKTER</div>
+      <div class="character-row">
+        <select id="characterSelect" aria-label="Karakter kiválasztása"></select>
+        <button id="addCharacter" class="small-btn" type="button" aria-label="Karakter hozzáadása">＋</button>
+        <button id="deleteCharacter" class="small-btn danger" type="button" aria-label="Karakter törlése">−</button>
+      </div>
+    </section>
+
+    <section class="summary">
+      <div>
+        <div class="section-label">COOLDOWN ÁTTEKINTÉS</div>
+        <div id="summaryText" class="summary-text">Nincs aktív cooldown</div>
+      </div>
+      <div class="summary-gem">◈</div>
+    </section>
+
+    <section class="cards" id="cards"></section>
+
+    <section class="settings">
+      <div class="settings-head">
+        <div>
+          <div class="section-label">ÉRTESÍTÉSEK</div>
+          <div class="settings-title">Emlékeztetők</div>
+        </div>
+        <button id="notifyBtn" class="outline-btn" type="button">Értesítések engedélyezése</button>
+      </div>
+      <p id="notifyStatus" class="muted">Az értesítésekhez engedélyezd a böngésző értesítéseit.</p>
+      <p class="footnote">Fontos: ebben a PWA-verzióban az időzített értesítések akkor működnek megbízhatóan, amikor az alkalmazás nyitva van. Ha bezárod, az Android/Chrome nem garantálja a helyi időzített riasztást.</p>
+    </section>
+    <footer>LOCAL SAVE · NO ACCOUNT REQUIRED</footer>
+  </main>
+
+  <dialog id="characterDialog">
+    <form method="dialog" id="characterForm">
+      <h2>Új karakter</h2>
+      <label for="characterName">Karakter neve</label>
+      <input id="characterName" maxlength="24" autocomplete="off" placeholder="Pl. BalanceDruid" required>
+      <div class="dialog-actions">
+        <button class="outline-btn" value="cancel">Mégse</button>
+        <button class="primary-btn" id="saveCharacter" value="default">Hozzáadás</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="timeDialog">
+    <form method="dialog" id="timeForm">
+      <h2 id="timeTitle">Cooldown beállítása</h2>
+      <label for="expiryInput">Lejárat dátuma és ideje</label>
+      <input id="expiryInput" type="datetime-local" required>
+      <div class="dialog-actions">
+        <button class="outline-btn" value="cancel">Mégse</button>
+        <button class="primary-btn" id="saveTime" value="default">Mentés</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
