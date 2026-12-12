@@ -1,0 +1,13 @@
+{
+  "name": "Azeroth Cooldowns",
+  "short_name": "Azeroth CD",
+  "description": "World of Warcraft profession cooldown tracker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090e18",
+  "theme_color": "#0b101b",
+  "icons": [
+    {"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
